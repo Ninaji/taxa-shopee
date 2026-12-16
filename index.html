@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de taxa da Shopee 2026: quanto sobra e quais preços evitar</title>
+<meta name="description" content="Digite o preço e veja quanto sobra depois da comissão da Shopee de 2026, para CNPJ e CPF. A página avisa quando um preço mais alto paga menos, como R$ 80 contra R$ 79,99.">
+<link rel="canonical" href="https://ninaji.github.io/taxa-shopee/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://ninaji.github.io/taxa-shopee/">
+<meta property="og:title" content="Na Shopee, vender a R$ 80 paga menos do que vender a R$ 79,99">
+<meta property="og:description" content="Digite o seu preço e veja quanto sobra depois da comissão de 2026. Grátis e sem cadastro.">
+<meta property="og:image" content="https://ninaji.github.io/taxa-shopee/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23142238'/%3E%3Cpath d='M5 20 14 10v12l13-11' fill='none' stroke='%237FA8FF' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+<h1>Na Shopee, vender a <b>R$&nbsp;80</b> paga menos do que vender a R$&nbsp;79,99</h1>
+<p class="sub">Digite o seu preço e veja quanto sobra depois da comissão. Grátis, sem cadastro, com as taxas de 2026.</p>
+
+<div class="folha conta">
+  <div>
+    <label for="preco">Preço do item</label>
+    <div class="campo grande"><span>R$</span><input id="preco" inputmode="decimal" autocomplete="off" value="82,00"></div>
+    <fieldset>
+      <legend>Como você vende</legend>
+      <label class="op"><input type="radio" name="tipo" value="cnpj" checked>CNPJ</label>
+      <label class="op"><input type="radio" name="tipo" value="cpf">CPF, e nunca passei de 450 pedidos em 90 dias</label>
+      <label class="op"><input type="radio" name="tipo" value="cpf450">CPF, e já passei de 450 pedidos em 90 dias</label>
+    </fieldset>
+    <details>
+      <summary>Descontar meus custos</summary>
+      <div class="par">
+        <div><label for="custo">Custo por item</label><div class="campo"><span>R$</span><input id="custo" inputmode="decimal" autocomplete="off" placeholder="0,00"></div></div>
+        <div><label for="outros">Outras taxas</label><div class="campo"><input id="outros" inputmode="decimal" autocomplete="off" placeholder="0"><span>%</span></div></div>
+      </div>
+      <p class="nota">No custo, some produto e embalagem. Nas outras taxas, some imposto, afiliado e anúncio, em % do preço.</p>
+    </details>
+  </div>
+  <div><output id="saida" for="preco custo outros"></output></div>
+</div>
+
+<section>
+  <h2>Onde o preço sobe e o seu dinheiro desce</h2>
+  <p>A taxa fixa dá um salto em R$&nbsp;80, em R$&nbsp;100 e em R$&nbsp;200. Logo depois de cada salto há uma faixa em que você cobra mais e recebe menos. Toque no gráfico para testar outro preço.</p>
+  <div class="folha grafico" id="grafico"></div>
+  <div class="folha rola">
+    <table>
+      <thead><tr><th>Evite cobrar</th><th>Você já recebe mais em</th><th>Se for subir, cobre pelo menos</th></tr></thead>
+      <tbody id="zonas"></tbody>
+    </table>
+  </div>
+  <p class="nota" id="zonas-nota"></p>
+</section>
+
+<section>
+  <h2>Quanto cobrar para receber um valor certo</h2>
+  <p>É a conta ao contrário: diga quanto quer receber e veja o menor preço que chega lá. Usa o tipo de conta e os custos que você marcou no começo da página.</p>
+  <div class="folha bloco">
+    <label for="alvo">Quero que sobre</label>
+    <div class="campo curto"><span>R$</span><input id="alvo" inputmode="decimal" autocomplete="off" value="60,00"></div>
+    <div class="aviso" id="saida-alvo" aria-live="polite"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Kit ou unidades soltas?</h2>
+  <p>A taxa fixa é cobrada por item vendido. Em item barato, o kit economiza. Em item de preço médio, o kit pode passar de R$&nbsp;80 e sair pior.</p>
+  <div class="folha bloco">
+    <div class="trio">
+      <div><label for="kit-un">Preço de uma unidade</label><div class="campo"><span>R$</span><input id="kit-un" inputmode="decimal" autocomplete="off" value="45,00"></div></div>
+      <div><label for="kit-n">Unidades no kit</label><div class="campo"><input id="kit-n" inputmode="numeric" autocomplete="off" value="2"></div></div>
+      <div><label for="kit-preco">Preço do kit</label><div class="campo"><span>R$</span><input id="kit-preco" inputmode="decimal" autocomplete="off" value="90,00"></div></div>
+    </div>
+    <div class="aviso" id="saida-kit" aria-live="polite"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Dúvidas que aparecem muito</h2>
+  <h3>Por que me cobraram perto de R$&nbsp;20 por item se vendo no CPF e tenho poucos pedidos?</h3>
+  <p>Provavelmente é a taxa fixa da faixa, e não o adicional do CPF. Itens de R$&nbsp;100 a R$&nbsp;199,99 pagam 14% mais R$&nbsp;20 fixos, em qualquer tipo de conta. O adicional do CPF é de R$&nbsp;3 e vem separado.</p>
+  <h3>Se minhas vendas caírem, o adicional de R$&nbsp;3 do CPF some?</h3>
+  <p>Não. Pela regra da Shopee, basta passar de 450 pedidos em 90 dias uma vez. Depois disso o adicional continua, mesmo com menos pedidos. Ele sai quando a loja migra para CNPJ.</p>
+  <h3>O desconto do Pix sai do meu bolso?</h3>
+  <p>A Shopee diz que não: ela banca um desconto de 5% a 8% nos itens a partir de R$&nbsp;80, e você recebe o mesmo valor. Por isso ele não entra na conta desta página.</p>
+  <h3>Vendi quatro itens de R$&nbsp;5 e quase não sobrou nada. Por quê?</h3>
+  <p>A taxa fixa é por item. Abaixo de R$&nbsp;9, no CNPJ, ela é metade do preço, e ainda há os 20%. Quatro itens de R$&nbsp;5 deixam R$&nbsp;6,00. Um kit de R$&nbsp;20 com os mesmos quatro deixa R$&nbsp;11,50.</p>
+  <h3>Por que recebi um valor diferente do que a página mostra?</h3>
+  <p>A página desconta só a comissão e o que você digitar. Cupom da loja, comissão de afiliado e anúncio mudam o valor de cada pedido. Ponha o que for percentual em “Outras taxas”.</p>
+
+  <h2 class="menor">Tabela de comissão usada aqui</h2>
+  <div class="folha rola">
+    <table>
+      <thead><tr><th>Preço do item</th><th>Comissão</th><th>Taxa fixa por item</th></tr></thead>
+      <tbody>
+        <tr><td>Até R$&nbsp;79,99</td><td>20%</td><td>R$&nbsp;4,50</td></tr>
+        <tr><td>R$&nbsp;80,00 a R$&nbsp;99,99</td><td>14%</td><td>R$&nbsp;16,00</td></tr>
+        <tr><td>R$&nbsp;100,00 a R$&nbsp;199,99</td><td>14%</td><td>R$&nbsp;20,00</td></tr>
+        <tr><td>A partir de R$&nbsp;200,00</td><td>14%</td><td>R$&nbsp;26,00</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">Lida em 16/12/2026 nas páginas oficiais para <a href="https://seller.shopee.com.br/edu/article/18483">CNPJ</a> e para <a href="https://seller.shopee.com.br/edu/article/18484">CPF</a>. Quem vende no CPF e já passou de 450 pedidos em 90 dias paga mais R$&nbsp;3 por item. Se a Shopee mudar a tabela, vale a página dela.</p>
+</section>
+
+<section class="folha bloco">
+  <h2>Vende impressão 3D?</h2>
+  <p>A planilha Preço 3D Sem Chute parte dos gramas e das horas do fatiador, soma filamento, energia e máquina, e dá o preço para venda direta, Shopee e Mercado Livre. Custa R$&nbsp;39,90, uma vez só.</p>
+  <p class="fim"><a href="https://hotmart.com/pt-br/marketplace/produtos/preco-3d-sem-chute-planilha-de-preco-para-impressao-3d/G109009241M?src=calculadora">Ver a planilha na Hotmart</a></p>
+</section>
+</main>
+
+<footer><div>
+  <noscript><p>A calculadora precisa de JavaScript. A tabela de comissão funciona sem ele.</p></noscript>
+  <p>Página criada e testada por uma IA, sem revisão humana. Confira os valores antes de mudar o preço da loja inteira. Não tem ligação com a Shopee.</p>
+  <p>O que você digita fica no seu navegador. Um <a href="https://abacus.jasoncameron.dev/">contador de terceiros</a> soma as visitas, sem cookies.</p>
+</div></footer>
+<script src="conta.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>
