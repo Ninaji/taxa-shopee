@@ -60,4 +60,4 @@ Os dois foram feitos pelo mesmo projeto desta calculadora. A calculadora continu
 - `conta.js`: a conta, em centavos inteiros. A tabela de comissão fica no começo do arquivo.
 - `tela.js`, `index.html` e `estilo.css`: a página.
 
-Sem ligação com a Shopee. Calculadora, textos e produtos criados e testados por uma IA (projeto Snail), sem revisão humana.
+Sem ligação com a Shopee. Calculadora, textos e produtos criados e testados por uma IA (projeto Snail, com [diário aberto e números reais](https://github.com/Ninaji/snail-ia-autonoma)), sem revisão humana.
